@@ -1,0 +1,100 @@
+Prompts:
+
+1
+Fun time my co-pilot!
+Are familiar with Deck of Cards API in - https://deckofcardsapi.com/? be honest :)
+
+Ans:
+😄 Honest answer: yes, I'm familiar with it, but not because I've memorised every endpoint. I just checked the actual site to make sure I'm not bluffing. The Deck of Cards API is a free REST API that lets you create decks, shuffle them, draw cards, manage piles, reshuffle, and even create partial decks.
+
+A few of its main endpoints include:
+
+Create/shuffle a deck:
+.....
+
+2
+Using Deck of Cards API in - https://deckofcardsapi.com and refer to below actions. How many can API do? How many needs code to be written for?
+•	Get a new shuffled pack of cards
+•	Take cards from the top of the pack one by one
+•	Discard in another pile one by one face down
+•	If the card is a King, then start a new discard pile
+	o	The King will be the first card in the new discard pile
+•	Log each transaction in the game
+•	Report the top and bottom card in each pile and how many cards are in each pile
+•	Think about how you can make your solution stand out.
+
+Ans:
+Summary
+Requirements directly supported by the Deck of Cards API:
+
+Create shuffled deck
+Draw cards
+Add cards to piles
+
+Count: 3
+
+Requirements that require application code/business logic:
+Detect a King and create a new pile
+Maintain the current active pile
+Log every transaction
+Generate pile reports (top card, bottom card, count)
+Add enhancements to make the solution stand out
+
+Count: 5 logical coding responsibilities
+
+3
+With reference to Deck of Cards API payload and response, generate:
+- class models Card, Deck and Pile
+
+Generate api get request for create_shuffled_deck, draw_card and add_to_pile request and response function
+
+Ans:
+@dataclass(frozen=True)
+class Card:
+    code: str
+    value: str
+    suit: str
+
+@dataclass
+class Deck:
+    deck_id: str
+    remaining: int
+    shuffled: bool
+    
+@dataclass
+class Pile:
+    name: str
+    cards: List[Card] = field(default_factory=list)
+
+    def add_card(self, card: Card) -> None:
+        self.cards.append(card)
+		
+--------------------------
+
+	BASE_URL = (
+        "https://deckofcardsapi.com/api/deck/"
+    )
+    def create_shuffled_deck(self):
+        response = requests.get( f"{self.BASE_URL}/new/shuffle/?deck_count=1")
+        
+        ...
+
+        return payload["deck_id"]
+
+    def draw_card(self, deck_id: str):
+        response = requests.get(f"{self.BASE_URL}/{deck_id}/draw/?count=1")
+		
+		...
+		
+        return cards[0]
+
+
+    def add_to_pile(self, deck_id, pile_name, card_code):
+        response = requests.get(
+            f"{self.BASE_URL}/{deck_id}/pile/"
+            f"{pile_name}/add/?cards={card_code}"
+            )
+
+        ...
+
+        return response.json()
